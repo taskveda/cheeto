@@ -24,20 +24,27 @@ Cheeto is a free, open-source voice-to-text app that helps you turn speech into 
 
 ## Download for Mac
 
-1. Download [Cheeto for Mac](https://taskveda.github.io/cheeto/downloads/Cheeto-mac.zip).
-2. Unzip and open **Cheeto**.
-3. Allow **Microphone** and **Accessibility** permissions when macOS asks.
-4. Add your transcription API key in Settings (Groq/OpenAI) if needed.
+**Download:** [Cheeto for Mac (v0.1.0)](https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-mac.zip)
 
-**Shortcuts**
-- Hold `Fn` — hold-to-talk
-- Double-tap `Fn` — hands-free dictation
+1. Download and unzip the file.
+2. Move **Cheeto.app** to Applications (or open it from Downloads).
+3. If macOS blocks it: right-click **Cheeto** → **Open** → **Open** (or System Settings → Privacy & Security → Open Anyway).
+4. Allow **Microphone**, **Accessibility**, and **Input Monitoring** when asked.
+5. Open Cheeto Settings and add a free **Groq API key** (https://console.groq.com/keys).
+6. Use it: hold `Fn` to talk, or double-tap `Fn` for hands-free dictation.
 
-> Note: the Mac app is currently ad-hoc signed (not Apple-notarized). On first open, you may need to right-click → **Open** or allow it in **System Settings → Privacy & Security**.
+> Note: the Mac app is ad-hoc signed (not Apple-notarized). First open may require the right-click → Open step.
 
-## Windows
+## Download / Use on Windows
 
-Windows build is coming soon. For now, Windows users can use the [web demo](https://taskveda.github.io/cheeto/) in Chrome/Edge.
+Windows desktop app is **coming soon**.
+
+**Use Cheeto on Windows now (browser):**
+1. Open https://taskveda.github.io/cheeto/ in Chrome or Edge.
+2. Allow microphone access.
+3. Hold **Space** (or the mic button) and speak.
+4. Copy the clean text and paste it anywhere.
+5. Optional: add a Groq/OpenAI API key in Settings for Whisper transcription.
 
 ## Run the web demo locally
 
