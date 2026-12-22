@@ -1,11 +1,25 @@
-# Cheeto
+<p align="center">
+  <img src="assets/logo.png?v=2" alt="Cheeto logo" width="140" />
+</p>
 
-**Say it messy. Get it clean.**
+<h1 align="center">Cheeto</h1>
 
-Cheeto is a free, open-source voice-to-text app that helps you turn speech into clean, ready-to-use text. It’s built for students and anyone who thinks faster than they type — hold a key, talk naturally, and Cheeto gives you polished text you can paste into assignments, emails, notes, or prompts.
+<p align="center"><strong>Say it messy. Get it clean.</strong></p>
 
-🌐 **Live demo:** https://taskveda.github.io/cheeto/  
-📦 **Download (Mac):** https://taskveda.github.io/cheeto/downloads/Cheeto-mac.zip
+<p align="center">
+Free, open-source voice-to-text for students and builders.<br/>
+Hold a key, speak naturally, and turn your thoughts into clean text you can use anywhere.
+</p>
+
+<p align="center">
+  <a href="https://taskveda.github.io/cheeto/">Live Demo</a> ·
+  <a href="https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-mac.zip">Download for Mac</a> ·
+  <a href="https://github.com/taskveda/cheeto/releases/tag/v0.1.0">Releases</a>
+</p>
+
+---
+
+Cheeto helps you capture ideas at the speed of speech. Instead of losing momentum while typing, just talk and get a clean draft ready for notes, assignments, emails, prompts, and messages.
 
 ## Why Cheeto
 
@@ -13,6 +27,7 @@ Cheeto is a free, open-source voice-to-text app that helps you turn speech into 
 - **Cleaner output** — removes common filler words and tidies your transcript.
 - **Works in the browser** — try the demo instantly, no install needed.
 - **Mac app** — system-wide dictation with `Fn` hold or double-tap `Fn`.
+- **Missed a text field?** — Cheeto shows a bottom popup so you can copy the transcript.
 - **Private by default** — no Cheeto account, no Cheeto server. Browser mode uses your browser’s speech engine; Whisper mode uses your own API key.
 - **Free & open source** — use it, learn from it, and make it your own.
 
@@ -59,7 +74,7 @@ Open http://localhost:8787
 ## For developers
 
 - Web demo: `index.html` (static HTML/CSS/JS)
-- Mac app source: `~/cheeto-mac` (Swift, built from an MIT-licensed Notype base and rebranded)
+- Mac app source: `mac-app/` (Swift)
 - Auto-updates: the Mac app checks GitHub Releases (`taskveda/cheeto`). Publish a `.dmg` release to ship updates.
 
 ## Privacy
