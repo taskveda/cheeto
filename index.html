@@ -125,6 +125,20 @@
     .settings-note{width:100%;margin:0;font-size:13px;color:var(--muted);line-height:1.7}
     .status-bar{padding:14px 24px;border-top:1px solid var(--line);background:#FFFAF6;font-size:13px;color:var(--muted)}
     .status-bar.err{color:var(--bad);background:#FFF6F5}
+    .toast{position:fixed;right:22px;bottom:22px;z-index:200;min-width:220px;max-width:340px;padding:14px 16px;border-radius:16px;background:#1F1A17;color:#FFF8F1;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);font-size:14px;font-weight:600;opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+    .toast.show{opacity:1;transform:none}
+    .toast small{display:block;margin-top:4px;font-weight:500;color:rgba(255,248,241,.72);line-height:1.5}
+    .history-wrap{margin-top:22px;border-top:1px solid var(--line);padding:22px 24px 24px;background:#FFFCF9}
+    .history-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+    .history-title{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .history-list{display:grid;gap:12px}
+    .history-empty{color:var(--muted);font-size:14px;line-height:1.7;padding:8px 0}
+    .history-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+    .history-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px;color:var(--muted);font-size:12px}
+    .history-text{font-size:15px;line-height:1.75;color:var(--ink);white-space:pre-wrap}
+    .history-actions{display:flex;gap:8px;margin-top:12px}
+    .tiny-btn{height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+    .tiny-btn:hover{background:var(--bg)}
     /* sections */
     .section{padding:88px 0}
     .section-head{max-width:700px}
@@ -258,6 +272,7 @@
                 <div class="status-pill" id="statusPill"><span class="pulse"></span><span id="statusText">Ready</span></div>
                 <div class="meta" id="modePill">Mode: browser speech</div>
                 <div class="actions">
+                  <button class="small-btn" id="saveBtn" type="button">Save</button>
                   <button class="small-btn" id="copyBtn" type="button">Copy</button>
                   <button class="small-btn" id="clearBtn" type="button">Clear</button>
                 </div>
@@ -304,9 +319,19 @@
             <p class="settings-note">Browser speech works without a key in supported browsers. Groq/OpenAI keys are stored in this browser’s local storage for convenience and used only for transcription requests you trigger.</p>
           </div>
           <div class="status-bar" id="statusBar"><span id="statusDetail">Ready when you are. Hold Space to dictate.</span></div>
+          <div class="history-wrap">
+            <div class="history-head">
+              <div class="history-title">Saved transcripts</div>
+              <button class="tiny-btn" id="clearHistoryBtn" type="button">Clear history</button>
+            </div>
+            <div class="history-list" id="historyList">
+              <div class="history-empty">No saved transcripts yet. Dictate something and click Save.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <section class="section" id="how">
       <div class="wrap">
@@ -496,6 +521,10 @@
     const modePill = $('modePill');
     const copyBtn = $('copyBtn');
     const clearBtn = $('clearBtn');
+    const saveBtn = $('saveBtn');
+    const clearHistoryBtn = $('clearHistoryBtn');
+    const historyList = $('historyList');
+    const toast = $('toast');
     const settingsToggle = $('settingsToggle');
     const settings = $('settings');
     const engineSel = $('engine');
@@ -666,7 +695,7 @@
     micBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); pointerDownAt = Date.now(); if (listening && locked) { stopListening(); return; } if (!listening) startListening('hold'); });
     function handlePointerUp() { if (pointerDownAt === 0) return; const heldMs = Date.now() - pointerDownAt; pointerDownAt = 0; if (!listening) return; if (holdActive && heldMs < 300) { holdActive = false; locked = true; setStatus('Listening...', 'Hands-free mode on. Tap the mic or press Space to stop.'); } else if (holdActive) { stopListening(); } }
     micBtn.addEventListener('pointerup', handlePointerUp);
-    micBtn.addEventListener('pointerleave', () => { if (pointerDownAt && holdActive && listening) { pointerDownAt = 0; stopListening(); } });
+    micBtn.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse' && pointerDownAt && holdActive && listening) { pointerDownAt = 0; stopListening(); } });
     micBtn.addEventListener('pointercancel', () => { if (holdActive) { pointerDownAt = 0; stopListening(); } });
     micBtn.addEventListener('click', (e) => e.preventDefault());
 
@@ -674,8 +703,90 @@
     window.addEventListener('keydown', (e) => { if (e.code !== 'Space' || isTypingContext(document.activeElement) || e.repeat) return; e.preventDefault(); if (listening && locked && !spaceHeld) { stopListening(); return; } if (!listening) { spaceHeld = true; startListening('hold'); } });
     window.addEventListener('keyup', (e) => { if (e.code !== 'Space' || isTypingContext(document.activeElement) || !spaceHeld) return; e.preventDefault(); spaceHeld = false; if (listening && holdActive) stopListening(); });
 
-    copyBtn.addEventListener('click', async () => { const text = output.innerText.trim(); if (!text) { setStatus('Nothing to copy', 'Dictate something first.'); return; } try { await navigator.clipboard.writeText(text); setStatus('Copied', 'Text copied to clipboard.'); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); setStatus('Copied', 'Text copied to clipboard.'); } catch { setStatus('Copy failed', 'Could not copy automatically.', true); } document.body.removeChild(ta); } });
-    clearBtn.addEventListener('click', () => { finalTranscript = ''; interimTranscript = ''; renderOutput(); setStatus('Cleared', 'Fresh slate. Hold Space to dictate.'); });
+    let toastTimer = null;
+    function showToast(msg, detail) {
+      toast.innerHTML = '';
+      toast.appendChild(document.createTextNode(msg));
+      if (detail) { const d = document.createElement('small'); d.textContent = detail; toast.appendChild(d); }
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem('cheeto-history') || '[]'); } catch { return []; }
+    }
+    function saveHistory(items) { localStorage.setItem('cheeto-history', JSON.stringify(items.slice(0, 30))); }
+    function escapeText(s) { return (s || '').toString(); }
+    function renderHistory() {
+      const items = loadHistory();
+      historyList.innerHTML = '';
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = 'No saved transcripts yet. Dictate something and click Save.';
+        historyList.appendChild(empty);
+        return;
+      }
+      items.forEach((item) => {
+        const wrap = document.createElement('div'); wrap.className = 'history-item';
+        const meta = document.createElement('div'); meta.className = 'history-meta';
+        const time = document.createElement('span'); time.textContent = item.time || '';
+        const count = document.createElement('span'); count.textContent = (item.text || '').length + ' chars';
+        meta.appendChild(time); meta.appendChild(count);
+        const text = document.createElement('div'); text.className = 'history-text'; text.textContent = item.text || '';
+        const actions = document.createElement('div'); actions.className = 'history-actions';
+        const copyOne = document.createElement('button'); copyOne.className = 'tiny-btn'; copyOne.type = 'button'; copyOne.textContent = 'Copy';
+        copyOne.addEventListener('click', async () => { await copyText(item.text || ''); showToast('Copied', 'Transcript copied to clipboard.'); });
+        const delOne = document.createElement('button'); delOne.className = 'tiny-btn'; delOne.type = 'button'; delOne.textContent = 'Delete';
+        delOne.addEventListener('click', () => { saveHistory(loadHistory().filter(x => x.id !== item.id)); renderHistory(); showToast('Deleted', 'Transcript removed.'); });
+        actions.appendChild(copyOne); actions.appendChild(delOne);
+        wrap.appendChild(meta); wrap.appendChild(text); wrap.appendChild(actions);
+        historyList.appendChild(wrap);
+      });
+    }
+
+    async function copyText(text) {
+      if (!text) return false;
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch {} document.body.removeChild(ta); return ok;
+      }
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const text = output.innerText.trim();
+      if (!text) { setStatus('Nothing to copy', 'Dictate something first.'); showToast('Nothing to copy', 'Dictate something first.'); return; }
+      const ok = await copyText(text);
+      if (ok) { setStatus('Copied', 'Text copied to clipboard.'); showToast('Copied', 'Text copied to clipboard.'); }
+      else { setStatus('Copy failed', 'Could not copy automatically.', true); showToast('Copy failed', 'Could not copy automatically.'); }
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const text = output.innerText.trim();
+      if (!text) { setStatus('Nothing to save', 'Dictate something first.'); showToast('Nothing to save', 'Dictate something first.'); return; }
+      const items = loadHistory();
+      items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), text, time: new Date().toLocaleString() });
+      saveHistory(items);
+      renderHistory();
+      setStatus('Saved', 'Transcript saved below. You can copy it anytime.');
+      showToast('Saved', 'Transcript added to history.');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      finalTranscript = ''; interimTranscript = ''; renderOutput();
+      setStatus('Cleared', 'Fresh slate. Hold Space to dictate.');
+      showToast('Cleared', 'Editor cleared.');
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+      saveHistory([]);
+      renderHistory();
+      showToast('History cleared', 'Saved transcripts removed.');
+    });
+
+    renderHistory();
     settingsToggle.addEventListener('click', () => { const show = !settings.classList.contains('show'); settings.classList.toggle('show', show); settingsToggle.setAttribute('aria-expanded', show ? 'true' : 'false'); });
     burger.addEventListener('click', () => { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
