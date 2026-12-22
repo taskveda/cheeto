@@ -3153,6 +3153,7 @@ final class AppState: ObservableObject, @unchecked Sendable {
                             }
                         } else {
                             self.statusText = completionStatusText
+                            TranscriptPopupController.shared.show(text: trimmedFinalTranscript)
                             if shouldPersistRawDictationFallback {
                                 self.scheduleOverlayDismissAfterFailureIndicator(after: 2.5)
                             } else {
