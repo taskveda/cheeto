@@ -267,7 +267,7 @@
           <div class="demo-body">
             <div class="compose">
               <div class="compose-label">Transcript</div>
-              <div class="output" id="output" data-placeholder="Your clean text will show up here...&#10;&#10;Tip: hold Space and say something like “send the update tomorrow morning”."></div>
+              <div class="output" id="output" contenteditable="true" spellcheck="false" data-placeholder="Your clean text will show up here...&#10;&#10;Tip: hold Space and say something like “send the update tomorrow morning”."></div>
               <div class="compose-bottom">
                 <div class="status-pill" id="statusPill"><span class="pulse"></span><span id="statusText">Ready</span></div>
                 <div class="meta" id="modePill">Mode: browser speech</div>
@@ -594,10 +594,22 @@
       interimTranscript = '';
       renderOutput();
     }
+    let lastAutoSaved = '';
+    function maybeAutoSave() {
+      const text = (finalTranscript || '').trim();
+      if (!text || text === lastAutoSaved) return;
+      const items = loadHistory();
+      items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), text, time: new Date().toLocaleString() });
+      saveHistory(items);
+      lastAutoSaved = text;
+      renderHistory();
+      showToast('Transcript saved', 'Saved to history. Click Copy anytime.');
+    }
     function finalizeOutput() {
       interimTranscript = '';
       if (finalTranscript) finalTranscript = polishFinal(finalTranscript);
       renderOutput();
+      maybeAutoSave();
     }
 
     function supportsSpeech() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
@@ -778,6 +790,13 @@
       finalTranscript = ''; interimTranscript = ''; renderOutput();
       setStatus('Cleared', 'Fresh slate. Hold Space to dictate.');
       showToast('Cleared', 'Editor cleared.');
+    });
+
+    output.addEventListener('input', () => {
+      if (!listening) {
+        finalTranscript = output.innerText.trim();
+        interimTranscript = '';
+      }
     });
 
     clearHistoryBtn.addEventListener('click', () => {
