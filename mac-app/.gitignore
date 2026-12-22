@@ -1,0 +1,8 @@
+build/
+.DS_Store
+*.swp
+.env
+.build
+website/Notype.dmg
+website/Notype-Windows.exe
+website/notype-linux.deb
