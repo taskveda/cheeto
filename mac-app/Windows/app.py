@@ -1,4 +1,4 @@
-"""Cheeto's Windows desktop application and dictation pipeline."""
+"""Notype's Windows desktop application and dictation pipeline."""
 
 from dataclasses import replace
 import hashlib
@@ -61,7 +61,7 @@ def tray_image(state):
     return image
 
 
-class Cheeto:
+class Notype:
     def __init__(self, root, instance=None):
         self.root = root
         self.instance = instance
@@ -102,7 +102,7 @@ class Cheeto:
         self.original_control = None
         self.status = tk.StringVar(value="Ready to dictate")
         self.detail = tk.StringVar(value="Use your shortcut from any application.")
-        root.title("Cheeto")
+        root.title("Notype")
         icon = app_icon()
         if icon:
             self.window_icon = ImageTk.PhotoImage(icon)
@@ -131,8 +131,8 @@ class Cheeto:
         except ValueError:
             self.shortcuts = get_shortcuts(Settings())
         self.hotkey = Hotkey(self.messages, self.shortcuts)
-        self.tray = pystray.Icon("Cheeto", tray_image("ready"), "Cheeto — Ready", pystray.Menu(
-            pystray.MenuItem("Open Cheeto", lambda: self.messages.put(("show", None)), default=True),
+        self.tray = pystray.Icon("Notype", tray_image("ready"), "Notype — Ready", pystray.Menu(
+            pystray.MenuItem("Open Notype", lambda: self.messages.put(("show", None)), default=True),
             pystray.MenuItem("Settings", lambda: self.messages.put(("show_settings", None))),
             pystray.MenuItem("Start / stop dictation", lambda: self.messages.put(("toggle", None))),
             pystray.MenuItem("Copy latest transcript", lambda: self.messages.put(("copy_latest", None))),
@@ -150,7 +150,7 @@ class Cheeto:
     def build_ui(self):
         header = ttk.Frame(self.root, padding=(24, 18, 24, 12))
         header.pack(fill="x")
-        ttk.Label(header, text="Cheeto", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(header, text="Notype", style="Title.TLabel").pack(anchor="w")
         ttk.Label(header, text="Stop typing. Start talking.").pack(anchor="w")
         tabs = ttk.Notebook(self.root)
         tabs.pack(fill="both", expand=True, padx=24)
@@ -277,9 +277,9 @@ class Cheeto:
         self.combo(advanced, "Overlay display", "overlay_display", ("Active display", "Primary display", *monitors().keys()))
         self.check(advanced, "Show recording overlay", "show_overlay")
         self.check(advanced, "Show recording timer", "show_timer")
-        self.check(advanced, "Launch Cheeto in the tray when I sign in", "launch_at_login")
+        self.check(advanced, "Launch Notype in the tray when I sign in", "launch_at_login")
         self.check(advanced, "Automatically check for official updates", "auto_update_checks")
-        ttk.Label(advanced, text=f"Cheeto for Windows · source version {current_version()}").pack(anchor="w", pady=(8, 4))
+        ttk.Label(advanced, text=f"Notype for Windows · source version {current_version()}").pack(anchor="w", pady=(8, 4))
         ttk.Button(advanced, text="Check for updates", command=lambda: self.check_update(True)).pack(anchor="w")
         ttk.Button(advanced, text="Copy build information", command=self.copy_build_info).pack(anchor="w", pady=3)
         self.check(advanced, "Save run history locally (encrypted for this Windows user)", "save_history")
@@ -316,7 +316,7 @@ class Cheeto:
         self.macros.insert("1.0", self.settings.macros)
         self.macros.pack(fill="both", expand=True, pady=(6, 8))
 
-        self.typewriter = TypewriterDesk(writing, lambda message: messagebox.showerror("Cheeto", message))
+        self.typewriter = TypewriterDesk(writing, lambda message: messagebox.showerror("Notype", message))
         self.writer = self.typewriter.editor
 
         self.run_query = tk.StringVar()
@@ -359,7 +359,7 @@ class Cheeto:
 
         footer = ttk.Frame(self.root, padding=(24, 12, 24, 17))
         footer.pack(fill="x")
-        ttk.Label(footer, text="Free · Local settings · No Cheeto server").pack(side="left")
+        ttk.Label(footer, text="Free · Local settings · No Notype server").pack(side="left")
         ttk.Button(footer, text="Save settings", command=self.save).pack(side="right")
         ttk.Button(footer, text="Quit", command=self.close).pack(side="right", padx=(0, 8))
 
@@ -411,7 +411,7 @@ class Cheeto:
 
     def record_shortcut(self, name, parent=None):
         if self.recorder or self.processing or self.pending_start is not None:
-            messagebox.showinfo("Cheeto", "Finish the current dictation before recording a shortcut.")
+            messagebox.showinfo("Notype", "Finish the current dictation before recording a shortcut.")
             return
         self.hotkey.close()
         def resume():
@@ -460,7 +460,7 @@ class Cheeto:
 
     def copy_build_info(self):
         import platform
-        text = f"Cheeto for Windows\nSource version: {current_version()}\nWindows: {platform.release()}\nArchitecture: {platform.machine()}"
+        text = f"Notype for Windows\nSource version: {current_version()}\nWindows: {platform.release()}\nArchitecture: {platform.machine()}"
         self.root.clipboard_clear()
         self.root.clipboard_append(text)
         self.detail.set("Build information copied.")
@@ -479,20 +479,20 @@ class Cheeto:
         self.latest_release = release
         if not release.available:
             if interactive:
-                messagebox.showinfo("Cheeto", "No newer official release was found.")
+                messagebox.showinfo("Notype", "No newer official release was found.")
             return
         if not interactive:
             self.detail.set(f"Official release {release.tag} is available. See Advanced settings.")
             return
         if release.download and getattr(sys, "frozen", False):
-            if messagebox.askyesno("Cheeto", f"Release {release.tag} is available. Download the verified update?"):
+            if messagebox.askyesno("Notype", f"Release {release.tag} is available. Download the verified update?"):
                 def download():
                     try:
                         self.messages.put(("downloaded_update", (release, trusted_download(release))))
                     except (OSError, ValueError):
                         self.messages.put(("update_error", None))
                 threading.Thread(target=download, daemon=True).start()
-        elif messagebox.askyesno("Cheeto", f"Release {release.tag} is available. Open its official release page?"):
+        elif messagebox.askyesno("Notype", f"Release {release.tag} is available. Open its official release page?"):
             webbrowser.open(release.page)
 
     def refresh_shortcut_label(self):
@@ -501,7 +501,7 @@ class Cheeto:
 
     def save(self):
         if self.recorder or self.processing or self.pending_start is not None:
-            messagebox.showinfo("Cheeto", "Finish the current dictation before saving settings.")
+            messagebox.showinfo("Notype", "Finish the current dictation before saving settings.")
             return
         try:
             settings = replace(self.settings, **{name: variable.get() for name, variable in self.options.items()},
@@ -520,10 +520,10 @@ class Cheeto:
             settings.save()
             self.runlog.configure(settings)
         except ValueError as error:
-            messagebox.showerror("Cheeto", str(error))
+            messagebox.showerror("Notype", str(error))
             return
         except Exception:
-            messagebox.showerror("Cheeto", "Could not save preferences or credentials.")
+            messagebox.showerror("Notype", "Could not save preferences or credentials.")
             return
         self.settings = settings
         self.prompt_date.set(settings.prompt_modified or "Default · 2026-10-10")
@@ -545,7 +545,7 @@ class Cheeto:
         self.status.set(title)
         self.detail.set(detail)
         self.tray.icon = tray_image(state)
-        self.tray.title = "Cheeto — " + title
+        self.tray.title = "Notype — " + title
         self.record_button.configure(text="Stop recording" if state == "recording" else "Record test",
                                      state="disabled" if state == "processing" else "normal")
 
@@ -651,7 +651,7 @@ class Cheeto:
     def play_run(self):
         run = self.selected_run()
         if not run or not run.audio:
-            messagebox.showinfo("Cheeto", "This run has no retained audio.")
+            messagebox.showinfo("Notype", "This run has no retained audio.")
             return
         if self.player and self.playing_run == run.id:
             self.player.toggle()
@@ -661,7 +661,7 @@ class Cheeto:
             self.player = AudioPlayer(run.recording(), lambda: self.messages.put(("playback_error", None)))
             self.playing_run = run.id
         except (OSError, ValueError):
-            messagebox.showerror("Cheeto", "Could not play the retained recording.")
+            messagebox.showerror("Notype", "Could not play the retained recording.")
 
     def stop_playback(self):
         if self.player:
@@ -687,9 +687,9 @@ class Cheeto:
         run = self.selected_run()
         if not run:
             return
-        if not messagebox.askyesno("Cheeto", "Export this run as a local JSON report? It may contain your raw and processed text, retained context, and retained audio."):
+        if not messagebox.askyesno("Notype", "Export this run as a local JSON report? It may contain your raw and processed text, retained context, and retained audio."):
             return
-        path = filedialog.asksaveasfilename(defaultextension=".json", initialfile="Cheeto-run.json")
+        path = filedialog.asksaveasfilename(defaultextension=".json", initialfile="Notype-run.json")
         if path:
             try:
                 from dataclasses import asdict
@@ -697,7 +697,7 @@ class Cheeto:
                 import json
                 Path(path).write_text(json.dumps(asdict(run), ensure_ascii=False, indent=2), encoding="utf-8")
             except OSError:
-                messagebox.showerror("Cheeto", "Could not export this run.")
+                messagebox.showerror("Notype", "Could not export this run.")
 
     def view_run_context(self):
         run = self.selected_run()
@@ -726,33 +726,33 @@ class Cheeto:
 
     def delete_run(self):
         run = self.selected_run()
-        if run and messagebox.askyesno("Cheeto", "Delete this captured run?"):
+        if run and messagebox.askyesno("Notype", "Delete this captured run?"):
             if self.playing_run == run.id:
                 self.stop_playback()
             try:
                 self.runlog.delete(run.id)
                 self.refresh_runs()
             except (OSError, sqlite3.Error):
-                messagebox.showerror("Cheeto", "Unable to delete this run.")
+                messagebox.showerror("Notype", "Unable to delete this run.")
 
     def clear_runs(self):
-        if messagebox.askyesno("Cheeto", "Delete all saved and session run history?"):
+        if messagebox.askyesno("Notype", "Delete all saved and session run history?"):
             self.stop_playback()
             try:
                 self.runlog.clear()
                 self.refresh_runs()
             except (OSError, sqlite3.Error):
-                messagebox.showerror("Cheeto", "Unable to clear run history.")
+                messagebox.showerror("Notype", "Unable to clear run history.")
 
     def retry_run(self, audio):
         run = self.selected_run()
         if not run or self.processing or self.recorder:
             return
         if (audio and not run.audio) or (not audio and not run.raw):
-            messagebox.showinfo("Cheeto", "This run does not contain the data required for that retry.")
+            messagebox.showinfo("Notype", "This run does not contain the data required for that retry.")
             return
         if run.edit and not run.selected:
-            messagebox.showinfo("Cheeto", "The original selection was not retained for this Edit Mode run.")
+            messagebox.showinfo("Notype", "The original selection was not retained for this Edit Mode run.")
             return
         settings = replace(self.settings, voice_routing=False, press_enter=False, edit_mode=run.edit,
                            vocabulary=run.vocabulary or self.settings.vocabulary,
@@ -1137,25 +1137,25 @@ class Cheeto:
                     "cleanup_model", "fallback_model", "context_model")
                 for name in names:
                     self.model_widgets[name].configure(values=available)
-                messagebox.showinfo("Cheeto", f"Provider connected. {len(available)} models available.")
+                messagebox.showinfo("Notype", f"Provider connected. {len(available)} models available.")
             elif event == "models_error":
-                messagebox.showerror("Cheeto", "Could not validate the provider. Check the API key and URL.")
+                messagebox.showerror("Notype", "Could not validate the provider. Check the API key and URL.")
             elif event == "playback_error":
                 self.stop_playback()
-                messagebox.showerror("Cheeto", "Could not play the retained recording.")
+                messagebox.showerror("Notype", "Could not play the retained recording.")
             elif event == "update":
                 self.update_dialog(*data)
             elif event == "update_error":
-                messagebox.showinfo("Cheeto", "A verified Windows update could not be downloaded. Visit the official releases page.")
+                messagebox.showinfo("Notype", "A verified Windows update could not be downloaded. Visit the official releases page.")
             elif event == "downloaded_update":
                 release, path = data
-                if messagebox.askyesno("Cheeto", "The signed update is verified. Install it and restart Cheeto?"):
+                if messagebox.askyesno("Notype", "The signed update is verified. Install it and restart Notype?"):
                     try:
                         install_download(path, release)
                         self.close()
                         return
                     except (OSError, ValueError):
-                        messagebox.showerror("Cheeto", "The update could not be installed safely.")
+                        messagebox.showerror("Notype", "The update could not be installed safely.")
             elif event == "show":
                 self.show()
             elif event == "show_settings":
@@ -1200,7 +1200,7 @@ if __name__ == "__main__":
         from smoke import desktop_smoke
         log = os.environ.get("NOTYPE_SELF_TEST_LOG")
         try:
-            desktop_smoke(Cheeto)
+            desktop_smoke(Notype)
         except Exception:
             if log:
                 Path(log).write_text(traceback.format_exc(), encoding="utf-8")
@@ -1215,13 +1215,13 @@ if __name__ == "__main__":
     else:
         register_fonts()
         window = tk.Tk()
-        cheeto = Cheeto(window, instance)
+        notype = Notype(window, instance)
         if "--background" in sys.argv:
-            cheeto.hide()
-        elif not cheeto.settings.completed_setup:
-            window.after(80, lambda: setattr(cheeto, "onboarding", Onboarding(cheeto)))
-        if cheeto.settings.auto_update_checks:
-            window.after(1800, cheeto.check_update)
+            notype.hide()
+        elif not notype.settings.completed_setup:
+            window.after(80, lambda: setattr(notype, "onboarding", Onboarding(notype)))
+        if notype.settings.auto_update_checks:
+            window.after(1800, notype.check_update)
         if os.environ.pop("NOTYPE_UPDATE_FAILED", None):
-            cheeto.detail.set("The previous update could not be installed. Your existing build is still available.")
+            notype.detail.set("The previous update could not be installed. Your existing build is still available.")
         window.mainloop()

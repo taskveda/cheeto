@@ -15,7 +15,7 @@ Push-Location $PSScriptRoot
 try {
     $buildArguments = @(
         "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed",
-        "--name", "Cheeto-Windows", "--exclude-module", "numpy",
+        "--name", "Notype-Windows", "--exclude-module", "numpy",
         "--icon", (Join-Path $resources "AppIcon-Source.png"),
         "--add-data", "$(Join-Path $resources 'AppIcon-Source.png');Resources",
         "--add-data", "$(Join-Path $resources 'Fonts');Resources/Fonts",
@@ -32,23 +32,23 @@ try {
     }
     $buildArguments += (Join-Path $PSScriptRoot "app.py")
     & $Python @buildArguments
-    if ($LASTEXITCODE -ne 0) { throw "Cheeto build failed ($LASTEXITCODE)." }
+    if ($LASTEXITCODE -ne 0) { throw "Notype build failed ($LASTEXITCODE)." }
 
     if ($SelfTest) {
-        $executable = Join-Path $DistPath "Cheeto-Windows.exe"
+        $executable = Join-Path $DistPath "Notype-Windows.exe"
         $testLog = Join-Path $WorkPath "self-test.log"
         $env:NOTYPE_SELF_TEST_LOG = $testLog
         try {
             $test = Start-Process -FilePath $executable -ArgumentList "--self-test" -WindowStyle Hidden -PassThru -Wait
             if ($test.ExitCode -ne 0) {
                 if (Test-Path -LiteralPath $testLog) { Get-Content -LiteralPath $testLog }
-                throw "Frozen Cheeto smoke test failed ($($test.ExitCode))."
+                throw "Frozen Notype smoke test failed ($($test.ExitCode))."
             }
         }
         finally {
             Remove-Item Env:NOTYPE_SELF_TEST_LOG -ErrorAction SilentlyContinue
         }
-        Write-Host "Frozen Cheeto smoke test passed."
+        Write-Host "Frozen Notype smoke test passed."
     }
 }
 finally {
