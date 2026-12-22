@@ -210,7 +210,7 @@
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-primary" href="https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-mac.zip" download>Download for Mac</a>
+        <a class="btn btn-primary" href="https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-mac.zip">Download for Mac</a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -454,7 +454,7 @@
           <div class="feature">
             <div class="tag">macOS</div>
             <h3>Mac (MacBook / iMac)</h3>
-            <p>Native menu-bar app with system-wide dictation.</p>
+            <p>Native menu-bar app with system-wide dictation (Apple Silicon + Intel).</p>
             <div style="margin-top:16px;margin-bottom:18px"><a class="btn btn-primary" href="https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-mac.zip">Download for Mac</a></div>
             <p style="margin:0 0 8px;font-weight:700;font-size:14px;color:var(--ink)">How to install (Mac)</p>
             <ol style="margin:0;padding-left:18px;color:var(--muted);line-height:1.9;font-size:14px">
@@ -469,17 +469,36 @@
           <div class="feature">
             <div class="tag">Windows</div>
             <h3>Windows laptop</h3>
-            <p>Native Windows app is coming soon. You can use Cheeto in your browser right now.</p>
-            <div style="margin-top:16px;margin-bottom:18px"><a class="btn btn-ghost" href="https://taskveda.github.io/cheeto/#demo">Open web demo</a></div>
-            <p style="margin:0 0 8px;font-weight:700;font-size:14px;color:var(--ink)">How to use on Windows (now)</p>
+            <p>Download the Windows app, or use the web demo instantly in Chrome/Edge.</p>
+            <div style="margin-top:16px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-Windows.exe">Download for Windows</a>
+              <a class="btn btn-ghost" href="https://taskveda.github.io/cheeto/#demo">Open web demo</a>
+            </div>
+            <p style="margin:0 0 8px;font-weight:700;font-size:14px;color:var(--ink)">How to install (Windows)</p>
             <ol style="margin:0;padding-left:18px;color:var(--muted);line-height:1.9;font-size:14px">
-              <li>Open the <b>web demo</b> in Chrome or Edge.</li>
-              <li>Allow microphone access when the browser asks.</li>
-              <li>Hold <b>Space</b> (or the mic button) and speak.</li>
-              <li>Copy the clean text and paste it anywhere.</li>
-              <li>Optional: in Settings, add a Groq/OpenAI API key for Whisper transcription.</li>
+              <li>Click <b>Download for Windows</b> and open <b>Cheeto-Windows.exe</b>.</li>
+              <li>If Windows SmartScreen warns you, click <b>More info</b> → <b>Run anyway</b>.</li>
+              <li>Allow microphone access when asked.</li>
+              <li>Add your Groq API key in Settings.</li>
+              <li>Hold the hotkey to dictate (see app settings for the shortcut).</li>
             </ol>
-            <p style="margin-top:14px;font-size:13px;color:var(--muted)">Windows desktop app: available from GitHub Releases when the build finishes (also use web demo now).</p>
+          </div>
+          <div class="feature">
+            <div class="tag">Linux</div>
+            <h3>Linux</h3>
+            <p>Use Cheeto on Linux through the web demo now (works in Chrome/Edge), or build the native app from source.</p>
+            <div style="margin-top:16px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="https://taskveda.github.io/cheeto/#demo">Use on Linux (Web)</a>
+              <a class="btn btn-ghost" href="https://github.com/taskveda/cheeto/tree/main/mac-app/linux">Linux source</a>
+            </div>
+            <p style="margin:0 0 8px;font-weight:700;font-size:14px;color:var(--ink)">How to use on Linux</p>
+            <ol style="margin:0;padding-left:18px;color:var(--muted);line-height:1.9;font-size:14px">
+              <li>Open the web demo in Chrome or Edge.</li>
+              <li>Allow microphone access.</li>
+              <li>Hold <b>Space</b> (or the mic button) to dictate.</li>
+              <li>Copy the clean text and paste it anywhere.</li>
+              <li>For native Linux app: see <code style="font-size:12px">mac-app/linux/README.md</code> in the repo.</li>
+            </ol>
           </div>
         </div>
       </div>

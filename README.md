@@ -50,16 +50,23 @@ Cheeto helps you capture ideas at the speed of speech. Instead of losing momentu
 
 > Note: the Mac app is ad-hoc signed (not Apple-notarized). First open may require the right-click → Open step.
 
-## Download / Use on Windows
+## Download for Windows
 
-Windows desktop app is **coming soon**.
+**Download:** [Cheeto for Windows (v0.1.0)](https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-Windows.exe)
 
-**Use Cheeto on Windows now (browser):**
-1. Open https://taskveda.github.io/cheeto/ in Chrome or Edge.
-2. Allow microphone access.
-3. Hold **Space** (or the mic button) and speak.
-4. Copy the clean text and paste it anywhere.
-5. Optional: add a Groq/OpenAI API key in Settings for Whisper transcription.
+1. Download and open `Cheeto-Windows.exe`.
+2. If Windows SmartScreen warns you, click **More info** → **Run anyway**.
+3. Allow microphone access when asked.
+4. Add your Groq API key in Settings.
+5. Use the app hotkey to dictate.
+
+You can also use the web demo in Chrome/Edge: https://taskveda.github.io/cheeto/
+
+## Use on Linux
+
+**Web (recommended now):** open https://taskveda.github.io/cheeto/ in Chrome/Edge, allow mic access, and hold Space to dictate.
+
+**Native (source):** Linux source is in `mac-app/linux/` (see `mac-app/linux/README.md`).
 
 ## Run the web demo locally
 
