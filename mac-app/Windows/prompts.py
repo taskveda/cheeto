@@ -1,4 +1,4 @@
-"""Shared Notype prompts ported from the authoritative macOS Swift sources."""
+"""Shared Cheeto prompts ported from the authoritative macOS Swift sources."""
 
 CLEANUP_PROMPT = """You are a literal dictation cleanup layer for short messages, email replies, prompts, and commands.
 

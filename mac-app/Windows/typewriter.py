@@ -202,12 +202,12 @@ class TypewriterDesk:
                 self.preferences["quickID"] = self.mini_note.id
                 self.save_preferences()
             self.mini = tk.Toplevel(self.parent)
-            self.mini.title("Notype — Mini typewriter")
+            self.mini.title("Cheeto — Mini typewriter")
             self.mini.geometry("390x240")
             self.mini.attributes("-topmost", True)
             self.mini.configure(background=PAPER)
             self.mini.protocol("WM_DELETE_WINDOW", self.close_mini)
-            ttk.Label(self.mini, text="notype  ·  quick letter", font=("Special Elite", 12)).pack(pady=(9, 4))
+            ttk.Label(self.mini, text="cheeto  ·  quick letter", font=("Special Elite", 12)).pack(pady=(9, 4))
             self.mini_editor = tk.Text(self.mini, font=("Special Elite", 13), wrap="word", undo=True,
                                        background=PAPER, foreground=INKS["black"], padx=14, pady=12, relief="flat")
             self.mini_editor.insert("1.0", self.mini_note.text)
@@ -331,14 +331,14 @@ class TypewriterDesk:
         self.flush()
         try:
             if self.current.deletedAt is not None:
-                if messagebox.askyesno("Notype", "Restore this letter to your library?"):
+                if messagebox.askyesno("Cheeto", "Restore this letter to your library?"):
                     self.store.restore(self.current)
                     self.trash.set(False)
                     self.open(self.current)
-                elif messagebox.askyesno("Notype", "Permanently delete this letter?"):
+                elif messagebox.askyesno("Cheeto", "Permanently delete this letter?"):
                     self.store.purge(self.current)
                     self.current = None
-            elif messagebox.askyesno("Notype", "Move this letter to Recently Deleted?"):
+            elif messagebox.askyesno("Cheeto", "Move this letter to Recently Deleted?"):
                 self.store.delete(self.current)
                 self.current = None
             if self.current is None:
@@ -547,7 +547,7 @@ class TypewriterDesk:
         typed_count = len(self.editor.get("1.0", "end-1c")) if hasattr(self, "editor") else 0
         center = min(width - 45, max(45, 45 + (typed_count % 50) * (width - 90) / 50))
         canvas.create_oval(center - 36, 11, center + 36, 47, fill=finish, outline="#3d352b", width=2)
-        canvas.create_text(center, 28, text="notype", fill="#f4efe5", font=("Courier New", 9, "bold"))
+        canvas.create_text(center, 28, text="cheeto", fill="#f4efe5", font=("Courier New", 9, "bold"))
         canvas.create_oval(center + 24, 23, center + 29, 28, fill="#66b99f", outline="")
 
     def style_dialog(self):
@@ -670,7 +670,7 @@ class TypewriterDesk:
     def backup(self):
         if not self.store:
             return
-        path = filedialog.asksaveasfilename(defaultextension=".json", initialfile="Notype-Letters.json")
+        path = filedialog.asksaveasfilename(defaultextension=".json", initialfile="Cheeto-Letters.json")
         if path:
             try:
                 Path(path).write_text(json.dumps([asdict(note) for note in self.store.notes], ensure_ascii=False), encoding="utf-8")
@@ -678,7 +678,7 @@ class TypewriterDesk:
                 self.error("Could not back up the library.")
 
     def import_file(self):
-        path = filedialog.askopenfilename(filetypes=[("Notype letters and text", "*.json *.txt"), ("All files", "*.*")])
+        path = filedialog.askopenfilename(filetypes=[("Cheeto letters and text", "*.json *.txt"), ("All files", "*.*")])
         if not path:
             return
         try:

@@ -477,7 +477,7 @@ class KeyboardHook:
         if code < 0:
             return user32.CallNextHookEx(self.handle, code, message, data)
         event = ct.cast(data, ct.POINTER(LowLevelKeyboard)).contents
-        if event.flags & 0x10:  # Ignore input injected by Notype or other automation.
+        if event.flags & 0x10:  # Ignore input injected by Cheeto or other automation.
             return user32.CallNextHookEx(self.handle, code, message, data)
         key = event.vk
         if key == 0x10:
@@ -530,7 +530,7 @@ class SingleInstance:
     """Second launches ask the original tray process to show its window."""
 
     def __init__(self):
-        self.event = kernel32.CreateEventW(None, False, False, "Local\\NotypeWindowsShow")
+        self.event = kernel32.CreateEventW(None, False, False, "Local\\CheetoWindowsShow")
         if not self.event:
             raise ct.WinError(ct.get_last_error())
         self.already_running = ct.get_last_error() == 183  # ERROR_ALREADY_EXISTS

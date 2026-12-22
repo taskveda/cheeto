@@ -8,7 +8,7 @@ from pathlib import Path
 from provider import BASE_URL, CLEANUP_MODEL, TRANSCRIPTION_MODEL, validate_url
 from routing import parse_macros
 
-DIRECTORY = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Notype"
+DIRECTORY = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Cheeto"
 FILE = DIRECTORY / "settings.json"
 
 
@@ -126,7 +126,7 @@ def load_keys(settings):
     if settings.remember_keys:
         vault = credential_store()
         for index, name in enumerate(("transcription", "cleanup")):
-            keys[index] = vault.get_password("Notype Windows", name) or keys[index]
+            keys[index] = vault.get_password("Cheeto Windows", name) or keys[index]
     return keys
 
 
@@ -135,9 +135,9 @@ def save_keys(remember, keys):
     from keyring.errors import PasswordDeleteError
     for name, key in zip(("transcription", "cleanup"), keys):
         if remember and key:
-            vault.set_password("Notype Windows", name, key)
+            vault.set_password("Cheeto Windows", name, key)
         else:
             try:
-                vault.delete_password("Notype Windows", name)
+                vault.delete_password("Cheeto Windows", name)
             except PasswordDeleteError:
                 pass

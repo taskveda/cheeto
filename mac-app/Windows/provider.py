@@ -14,7 +14,7 @@ from transcript import distrust_empty, echoes_prompt, executed_instruction, hall
 BASE_URL = "https://api.groq.com/openai/v1"
 TRANSCRIPTION_MODEL = "whisper-large-v3"
 CLEANUP_MODEL = "openai/gpt-oss-20b"
-USER_AGENT = "Notype-Windows/1.0"
+USER_AGENT = "Cheeto-Windows/1.0"
 
 
 class ProviderError(Exception):

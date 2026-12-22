@@ -5,9 +5,9 @@ from updater import parse_release
 
 class UpdateTests(unittest.TestCase):
     def test_windows_asset_requires_digest_and_official_location(self):
-        payload = {"tag_name": "v2.0.0", "assets": [{"name": "Notype-Windows.exe", "size": 10,
+        payload = {"tag_name": "v2.0.0", "assets": [{"name": "Cheeto-Windows.exe", "size": 10,
                    "digest": "sha256:" + "a" * 64, "browser_download_url":
-                   "https://github.com/nishant-Tiwari24/notype/releases/download/v2.0.0/Notype-Windows.exe"}]}
+                   "https://github.com/taskveda/cheeto/releases/download/v0.1.0/Cheeto-Windows.exe"}]}
         release = parse_release(payload, "1.0.0")
         self.assertTrue(release.available)
         self.assertEqual(release.digest, "a" * 64)

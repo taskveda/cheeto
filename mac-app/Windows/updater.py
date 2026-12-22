@@ -17,8 +17,8 @@ from urllib.parse import quote, urlsplit
 from letters import resource_path
 from settings import DIRECTORY
 
-RELEASE_API = "https://api.github.com/repos/nishant-Tiwari24/notype/releases/latest"
-RELEASES = "https://github.com/nishant-Tiwari24/notype/releases"
+RELEASE_API = "https://api.github.com/repos/taskveda/cheeto/releases/latest"
+RELEASES = "https://github.com/taskveda/cheeto/releases"
 
 
 def current_version():
@@ -66,16 +66,16 @@ def parse_release(payload, installed):
         digest = asset.get("digest", "") or ""
         url = asset.get("browser_download_url", "")
         size = asset.get("size", 0)
-        if (isinstance(name, str) and re.fullmatch(r"Notype[-_ ]Windows(?:[-_ ][\w.-]+)?\.exe", name, re.I)
+        if (isinstance(name, str) and re.fullmatch(r"Cheeto[-_ ]Windows(?:[-_ ][\w.-]+)?\.exe", name, re.I)
                 and isinstance(digest, str) and re.fullmatch(r"sha256:[0-9a-fA-F]{64}", digest)
-                and isinstance(url, str) and url.startswith("https://github.com/nishant-Tiwari24/notype/releases/download/")
+                and isinstance(url, str) and url.startswith("https://github.com/taskveda/cheeto/releases/download/")
                 and isinstance(size, int) and 0 < size <= 350 * 1024 * 1024):
             return Release(tag, release.page, release.available, url, digest[7:].lower(), size)
     return release
 
 
 def check_release():
-    request = urllib.request.Request(RELEASE_API, headers={"User-Agent": "Notype-Windows", "Accept": "application/vnd.github+json"})
+    request = urllib.request.Request(RELEASE_API, headers={"User-Agent": "Cheeto-Windows", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(request, timeout=15) as response:
         payload = json.load(response)
     return parse_release(payload, current_version())
@@ -108,7 +108,7 @@ def trusted_download(release):
     try:
         with tempfile.NamedTemporaryFile(dir=directory, suffix=".exe", delete=False) as file:
             temporary = Path(file.name)
-            request = urllib.request.Request(release.download, headers={"User-Agent": "Notype-Windows"})
+            request = urllib.request.Request(release.download, headers={"User-Agent": "Cheeto-Windows"})
             digest = hashlib.sha256()
             size = 0
             with urllib.request.urlopen(request, timeout=30) as response:
@@ -126,7 +126,7 @@ def trusted_download(release):
                     file.write(chunk)
         if size != release.size or digest.hexdigest() != release.digest or authenticode(temporary) != publisher:
             raise ValueError("Update checksum or publisher signature could not be verified.")
-        target = directory / f"Notype-Windows-{release.tag}.exe"
+        target = directory / f"Cheeto-Windows-{release.tag}.exe"
         temporary.replace(target)
         temporary = None
         return target
@@ -161,7 +161,7 @@ $staging = $target + '.new'
 $backup = $target + '.previous'
 try {
     Wait-Process -Id ([int]$env:NOTYPE_UPDATE_PID) -Timeout 45 -ErrorAction SilentlyContinue
-    if (Get-Process -Id ([int]$env:NOTYPE_UPDATE_PID) -ErrorAction SilentlyContinue) { throw 'Notype is still running' }
+    if (Get-Process -Id ([int]$env:NOTYPE_UPDATE_PID) -ErrorAction SilentlyContinue) { throw 'Cheeto is still running' }
     $signature = Get-AuthenticodeSignature -LiteralPath $source
     if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $env:NOTYPE_UPDATE_SIGNER) { throw 'Publisher changed' }
     if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $env:NOTYPE_UPDATE_HASH) { throw 'Checksum changed' }

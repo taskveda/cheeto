@@ -6,7 +6,7 @@ import sys
 import winreg
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-VALUE_NAME = "Notype"
+VALUE_NAME = "Cheeto"
 
 
 def startup_command():

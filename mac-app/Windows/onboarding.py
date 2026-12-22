@@ -1,4 +1,4 @@
-"""First-run setup for the Windows equivalents of Notype's setup steps."""
+"""First-run setup for the Windows equivalents of Cheeto's setup steps."""
 
 import os
 import queue
@@ -24,7 +24,7 @@ class Onboarding:
         self.mic_capture = None
         self.responses = queue.Queue()
         self.window = tk.Toplevel(app.root)
-        self.window.title("Welcome to Notype")
+        self.window.title("Welcome to Cheeto")
         self.window.geometry("800x520")
         self.window.minsize(650, 450)
         self.window.protocol("WM_DELETE_WINDOW", self.finish)
@@ -72,10 +72,10 @@ class Onboarding:
         self.back_button.configure(state="disabled" if self.step == 0 else "normal")
         self.next_button.configure(text="Finish" if self.step == len(STEPS) - 1 else "Continue")
         name = STEPS[self.step]
-        self.label(name if self.step else "Notype", title=True)
+        self.label(name if self.step else "Cheeto", title=True)
         if name == "Welcome":
             self.label("Stop typing. Start talking.")
-            self.label("Speak naturally, and Notype puts polished text into the application you are using. There is no Notype server or subscription.")
+            self.label("Speak naturally, and Cheeto puts polished text into the application you are using. There is no Cheeto server or subscription.")
             self.label("Let's configure your microphone, AI providers and dictation shortcuts.")
         elif name == "API key":
             self.label("Get a free Groq API key, or use an OpenAI-compatible speech provider of your choice.")
@@ -100,7 +100,7 @@ class Onboarding:
             self.mic_status.pack(anchor="w", pady=5)
             self.label("The selected microphone can be changed from General settings at any time.")
         elif name == "Text insertion":
-            self.label("Notype uses Windows Unicode input and UI Automation to deliver your text. Standard desktop applications work directly. For elevated or unsupported controls, use Paste Again or copy the transcript.")
+            self.label("Cheeto uses Windows Unicode input and UI Automation to deliver your text. Standard desktop applications work directly. For elevated or unsupported controls, use Paste Again or copy the transcript.")
             self.check("Keep dictation attached to the original field", "original_field")
         elif name == "Window context":
             self.label("Context can improve names and technical terms. You choose whether nearby text and screenshots may be sent to your configured model.")
@@ -122,13 +122,13 @@ class Onboarding:
             ttk.Combobox(self.content, textvariable=self.app.options["edit_style"], values=("Automatic", "Manual"),
                          state="readonly").pack(anchor="w", pady=6)
         elif name == "Vocabulary":
-            self.label("Add names, abbreviations, and project-specific words that Notype should recognize.")
+            self.label("Add names, abbreviations, and project-specific words that Cheeto should recognize.")
             self.vocabulary = tk.Text(self.content, height=8, wrap="word", font=("Figtree", 11))
             self.vocabulary.insert("1.0", self.app.vocabulary.get("1.0", "end-1c"))
             self.vocabulary.pack(fill="both", expand=True)
         elif name == "Launch at login":
-            self.label("Keep Notype available in the Windows notification area when you sign in.")
-            self.check("Launch Notype at sign-in", "launch_at_login")
+            self.label("Keep Cheeto available in the Windows notification area when you sign in.")
+            self.check("Launch Cheeto at sign-in", "launch_at_login")
         elif name == "Recording overlay":
             self.label("Choose the recording indicator that appears while dictating.")
             self.check("Show the recording overlay", "show_overlay")
@@ -147,14 +147,14 @@ class Onboarding:
 
     def preserve_step(self):
         if self.mic_capture:
-            messagebox.showinfo("Notype", "Wait for the local microphone test to finish.", parent=self.window)
+            messagebox.showinfo("Cheeto", "Wait for the local microphone test to finish.", parent=self.window)
             return False
         if STEPS[self.step] == "Vocabulary":
             self.app.vocabulary.delete("1.0", "end")
             self.app.vocabulary.insert("1.0", self.vocabulary.get("1.0", "end-1c"))
         if STEPS[self.step] == "Test dictation":
             if self.app.recorder or self.app.processing:
-                messagebox.showinfo("Notype", "Finish your test recording before continuing.", parent=self.window)
+                messagebox.showinfo("Cheeto", "Finish your test recording before continuing.", parent=self.window)
                 return False
             self.app.setup_testing = None
             self.app.hotkey.close()

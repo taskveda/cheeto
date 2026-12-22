@@ -97,7 +97,7 @@ class RecordingOverlay:
         self.width, self.height = 240, 44
         self.x = self.y = 0
         self.instance = kernel32.GetModuleHandleW(None)
-        self.name = f"NotypeRecordingOverlay{os.getpid()}_{id(self):x}"
+        self.name = f"CheetoRecordingOverlay{os.getpid()}_{id(self):x}"
         self.procedure = WNDPROC(self.window_proc)
         window_class = WindowClass(procedure=self.procedure, instance=self.instance, name=self.name)
         self.registered = bool(user32.RegisterClassW(ct.byref(window_class)))
@@ -105,7 +105,7 @@ class RecordingOverlay:
         if self.registered:
             # Layered, topmost, transparent to mouse input and never activating.
             styles = 0x00080000 | 0x08000000 | 0x00000080 | 0x00000020 | 0x00000008
-            self.handle = user32.CreateWindowExW(styles, self.name, "Notype recording", 0x80000000,
+            self.handle = user32.CreateWindowExW(styles, self.name, "Cheeto recording", 0x80000000,
                                                  0, 0, self.width, self.height, None, None, self.instance, None)
         try:
             self.font = ImageFont.truetype(str(resource_path("Fonts/Figtree.ttf")), 12)
