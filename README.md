@@ -59,8 +59,6 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 - **Missed a text field?** — Cheeto shows a bottom popup so you can copy the transcript.
 - **Ready to paste** — notes, assignments, emails, prompts, and messages.
 
-<img src="./assets/readme/everywhere.jpg" alt="Cheeto works across the apps you use" width="900">
-
 <img src="./assets/readme/Main.png" alt="Cheeto cleanup example" width="900">
 
 ### #3: Private by Default
