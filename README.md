@@ -45,7 +45,7 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 - **Tap to toggle** — double-tap `Fn` for hands-free dictation (Mac app).
 - **Works where you work** — browser demo for quick capture, Mac app for system-wide dictation.
 
-<img src="./assets/readme/hold-fn.jpg" alt="Hold a key to dictate with Cheeto" width="900">
+<img src="./assets/readme/hold-fn.gif" alt="Hold a key to dictate with Cheeto" width="900">
 
 ### #2: Dictation Types What You Said, Not What You Meant
 
