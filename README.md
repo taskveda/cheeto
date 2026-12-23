@@ -27,9 +27,7 @@ Hold a key, speak naturally, and turn your thoughts into clean text you can use 
   <a href="https://github.com/taskveda/cheeto/releases/tag/v0.1.0">Releases</a>
 </p>
 
-<p align="center">
-  <img src="./assets/readme/voice-dictation-live-demo.gif" alt="Cheeto live demo" width="720">
-</p>
+![Cheeto live demo](./assets/readme/voice-dictation-live-demo.gif)
 
 Typing is the slowest part of working on a computer. You speak about three times faster than you type, but most dictation either writes down every "uh" you say or charges a monthly fee to clean it up.
 
