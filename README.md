@@ -28,7 +28,7 @@ Hold a key, speak naturally, and turn your thoughts into clean text you can use 
 </p>
 
 <p align="center">
-  <img src="./assets/readme/typing.gif" alt="Cheeto demo — speak naturally and get clean text" width="720">
+  <video src="https://raw.githubusercontent.com/taskveda/cheeto/main/assets/readme/voice-dictation-live-demo.mp4" controls width="720"></video>
 </p>
 
 Typing is the slowest part of working on a computer. You speak about three times faster than you type, but most dictation either writes down every "uh" you say or charges a monthly fee to clean it up.
@@ -79,10 +79,6 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 <img src="./assets/readme/typewriter.jpg" alt="Turn speech into clean writing with Cheeto" width="900">
 
 ## Try it now (no install)
-
-<p align="center">
-  <video src="https://raw.githubusercontent.com/taskveda/cheeto/main/assets/readme/voice-dictation-live-demo.mp4" controls width="720"></video>
-</p>
 
 1. Open the live demo: https://taskveda.github.io/cheeto/
 2. Use **Chrome/Edge** for the best browser speech support.
