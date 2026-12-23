@@ -1,11 +1,11 @@
 <p align="center">
   <a href="https://taskveda.github.io/cheeto/">
-    <img alt="Cheeto" src="./assets/logo.png?v=2" width="140">
+    <img alt="Cheeto" src="./assets/readme/banner.png" width="900">
   </a>
 </p>
 
-<h1 align="center">Cheeto</h1>
-<p align="center"><strong>Say it messy. Get it clean.</strong></p>
+# Cheeto
+**Say it messy. Get it clean.**
 
 <p align="center">
   <a href="https://github.com/taskveda/cheeto/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/taskveda/cheeto?style=flat&color=FFB26B&labelColor=5A2E16&logo=github"></a>
