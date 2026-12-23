@@ -74,7 +74,7 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 
 **The Fix:** speak first, edit second.
 
-<img src="./assets/readme/typewriter.jpg" alt="Turn speech into clean writing with Cheeto" width="900">
+<img src="./assets/readme/typewriter.gif" alt="Turn speech into clean writing with Cheeto" width="900">
 
 ## Try it now (no install)
 
