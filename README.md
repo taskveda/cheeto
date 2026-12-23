@@ -80,6 +80,10 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 
 ## Try it now (no install)
 
+<p align="center">
+  <video src="https://raw.githubusercontent.com/taskveda/cheeto/main/assets/readme/voice-dictation-live-demo.mp4" controls width="720"></video>
+</p>
+
 1. Open the live demo: https://taskveda.github.io/cheeto/
 2. Use **Chrome/Edge** for the best browser speech support.
 3. Hold **Space** (or the mic button) and start speaking.
