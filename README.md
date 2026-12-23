@@ -59,8 +59,6 @@ Cheeto is small and honest. Hold a key, talk, let go — and your messy speech b
 - **Missed a text field?** — Cheeto shows a bottom popup so you can copy the transcript.
 - **Ready to paste** — notes, assignments, emails, prompts, and messages.
 
-<img src="./assets/readme/Main.png" alt="Cheeto cleanup example" width="900">
-
 ### #3: Private by Default
 
 **The Problem:** Most voice tools send your audio through their own servers and accounts.
